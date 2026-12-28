@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern Arena</title>
+<meta name="claude:search" content="Lantern Arena is a realistic 3D creature battle game. You pick three of seventeen original animals and fight in arenas around a mountain valley, tapping in time to strike and block. Win the eight-match Lantern Cup, play a quick match, or battle a friend on the same screen. Turn-based combat with a turn-order strip, type matchups and big finishing moves, for computer or phone. A monster battler or creature fighting game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@500;600;700;800&family=Overpass:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="The arena"></canvas>
+<div id="fight" hidden>
+  <canvas id="beat" aria-hidden="true"></canvas>
+  <div id="s0" class="side plate"></div>
+  <ol id="order" class="plate" aria-label="Turn order"></ol>
+  <div id="s1" class="side r plate"></div>
+  <button id="pause" aria-label="Pause"></button>
+  <div id="versus"></div>
+  <div id="banner" hidden></div>
+  <div id="panel" class="off"><p id="line" role="status"></p><b id="whose"></b><div id="moves"></div><div id="acts"></div></div>
+</div>
+<section id="board" hidden aria-labelledby="bT"><header><button id="bX" aria-label="Back"></button><h2 id="bT"></h2></header><div id="bB"></div><footer id="bF"></footer></section>
+<main id="title" hidden>
+  <claude-share></claude-share>
+  <h1>Lantern Arena</h1>
+  <p>Pick three creatures, tap in time with the light, and fight your way around the valley.</p>
+  <nav><button id="goCup" class="main"></button><button id="goQuick"><b>Quick match</b><small>One fight, any strength</small></button><button id="goTwo"><b>Two players</b><small>Share this screen</small></button></nav>
+  <div class="low"><button id="goHelp">How to play</button><button id="goSet">Settings</button></div>
+</main>
+<div id="card" class="plate" hidden></div>
+<div id="toast" class="plate" role="status"></div>
+<div id="load"><h1>Lantern Arena</h1><div class="bar"><i id="lb" style="width:0"></i></div><p id="lt">Opening the gates</p></div>
+<script>
+/* If any file fails to arrive, say so instead of waiting for ever. */
+addEventListener('error',e=>{if(e.target&&e.target.tagName==='SCRIPT'&&!window.missed){window.missed=true;const l=document.getElementById('load');l.innerHTML='<h1>Lantern Arena</h1><p>Part of the game did not load. Check your connection, then try again.</p><p><button class="main">Reload</button></p>';l.querySelector('button').onclick=()=>location.reload()}},true);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/post.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/land.js"></script>
+<script src="js/nature.js"></script>
+<script src="js/village.js"></script>
+<script src="js/sculpt.js"></script>
+<script src="js/species.js"></script>
+<script src="js/critters.js"></script>
+<script src="js/more.js"></script>
+<script src="js/ranger.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/motes.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/cup.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/fight.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

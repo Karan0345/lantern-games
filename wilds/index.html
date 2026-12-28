@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern Wilds</title>
+<meta name="claude:search" content="Lantern Wilds is a realistic 3D creature-catching game. You walk a lake valley with forests, a village and mountains, meet twelve original animals in their habitats, and befriend them by flicking a lantern at the right moment. Ring trail bells for supplies, fill a journal and win stone rings in battle. Third-person exploration with day and night, played in the browser on a computer or phone. A creature collector or monster-catching adventure.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@500;600;700;800&family=Overpass:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="The valley. Move with WASD or the arrow keys, drag to look around, and tap creatures to meet them."></canvas>
+
+<div id="hud" hidden>
+  <button id="me" aria-label="Your level and field notes"></button>
+  <canvas id="compass" aria-hidden="true"></canvas>
+  <div id="tracks" class="plate tap"></div>
+  <div id="tags"></div>
+  <button id="act" class="main" hidden></button>
+  <div id="stick" class="tap" hidden><i></i></div>
+  <nav id="kit" class="plate tap" aria-label="Your kit"></nav>
+</div>
+
+<div id="meet" hidden>
+  <div id="who" class="plate"></div>
+  <div id="corner"><button id="ar" hidden></button><button id="leave"></button></div>
+  <div id="treats"></div>
+  <div id="gear"></div>
+</div>
+
+<div id="ring" hidden>
+  <div id="sU" class="side plate"></div>
+  <div id="sF" class="side plate"></div>
+  <div id="warn" aria-live="assertive">Dodge!</div>
+  <div id="chg" hidden><i></i></div>
+  <div id="moves"><button id="rx">Yield</button><button id="hit">Strike</button><button id="bigHit"></button><button id="dg">Dodge</button></div>
+</div>
+
+<div id="praise" aria-hidden="true"></div>
+<div id="hint" role="status"></div>
+<div id="toast" class="plate" role="status"></div>
+<div id="card" class="plate" hidden></div>
+<section id="sheet" hidden aria-labelledby="sT"><header><h2 id="sT"></h2><button id="sX" aria-label="Close"></button></header><div id="body"></div></section>
+<div id="fade"></div>
+
+<main id="title" hidden>
+  <claude-share></claude-share>
+  <h1>Lantern Wilds</h1>
+  <p>Walk a mountain valley, meet the creatures that live there, and win their trust with a well-timed lantern.</p>
+  <div class="go"><button id="tGo" class="main">Start walking</button></div>
+</main>
+<div id="load"><h1>Lantern Wilds</h1><div class="bar"><i id="lb" style="width:0"></i></div><p id="lt">Opening the gate</p></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script>if(!window.THREE)document.getElementById('load').innerHTML='<h1>Lantern Wilds</h1><p>The 3D library did not load. Check your connection, then reload the page.</p>';</script>
+<script src="js/core.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/post.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/land.js"></script>
+<script src="js/nature.js"></script>
+<script src="js/village.js"></script>
+<script src="js/sculpt.js"></script>
+<script src="js/species.js"></script>
+<script src="js/critters.js"></script>
+<script src="js/ranger.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/motes.js"></script>
+<script src="js/game.js"></script>
+<script src="js/walk.js"></script>
+<script src="js/meet.js"></script>
+<script src="js/ring.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
